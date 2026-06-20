@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { IUpdateInfo, updateElectronApp } from "update-electron-app";
+import { IUpdateInfo } from "update-electron-app";
 
 import { BrowserWindow, Notification, app, shell } from "electron";
 import started from "electron-squirrel-startup";
@@ -61,10 +61,11 @@ const onNotifyUser = (_info: IUpdateInfo) => {
 
 if (acquiredLock) {
   if (process.platform === "linux") {
-    app.setDesktopName("chat.stoat.StoatDesktop");
+    app.setDesktopName("us.echoha.stoat");
   } else {
     // start auto update logic
-    updateElectronApp({ onNotifyUser });
+    // Disabled for echohaus
+    // updateElectronApp({ onNotifyUser });
   }
 
   // facilitate stoat:// links
@@ -110,7 +111,7 @@ if (acquiredLock) {
 
     // Windows specific fix for notifications
     if (process.platform === "win32") {
-      app.setAppUserModelId("chat.stoat.notifications");
+      app.setAppUserModelId("us.echoha.notifications");
     }
   });
 
